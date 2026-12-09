@@ -1,0 +1,490 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #030408;
+    color: #362925;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C98F91;
+    border-radius: 3px;
+  }
+}
+
+/* =============================================
+   3D SOLID STACKED BOX SHADOW SYSTEM
+   (Tactile Neo-Brutalist & Modern Scrapbook 3D)
+   ============================================= */
+
+.box-3d {
+  position: relative;
+  border: 2px solid #362925;
+  box-shadow: 5px 5px 0px 0px var(--box-3d-color, #C98F91);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.box-3d:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 7px 7px 0px 0px var(--box-3d-color, #C98F91);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.box-3d:active {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 2px 2px 0px 0px var(--box-3d-color, #C98F91);
+  transition: transform 0.08s ease-out,
+              box-shadow 0.08s ease-out;
+}
+
+.box-3d:not(:hover) {
+  transition: box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 3D Color Variants */
+.box-3d-rose   { --box-3d-color: #C98F91; }
+.box-3d-gold   { --box-3d-color: #DDA15E; }
+.box-3d-green  { --box-3d-color: #588157; }
+.box-3d-coral  { --box-3d-color: #E07A5F; }
+.box-3d-sand   { --box-3d-color: #D7B8A8; }
+.box-3d-dark   { --box-3d-color: #362925; }
+
+/* Washi Tape styling */
+.washi-tape-grid {
+  background-color: rgba(240, 232, 218, 0.95);
+  background-image:
+    linear-gradient(rgba(73, 58, 53, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 58, 53, 0.2) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.washi-tape-pink {
+  background: rgba(232, 201, 197, 0.95);
+}
+
+.tape-torn-edges {
+  clip-path: polygon(
+    0% 4%, 2% 0%, 98% 2%, 100% 6%,
+    99% 94%, 97% 100%, 3% 98%, 0% 95%
+  );
+}
+
+.brass-pin {
+  background: radial-gradient(circle at 35% 35%, #ffd782 0%, #d4a044 50%, #875c1c 100%);
+  box-shadow: 2px 3px 0px 0px #362925;
+}
+
+/* Shooting Star / Meteor Animation */
+@keyframes meteorFly {
+  0% {
+    transform: rotate(-35deg) translateX(0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(-35deg) translateX(-900px);
+    opacity: 0;
+  }
+}
+
+.meteor {
+  position: absolute;
+  width: 140px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 240, 200, 0.8) 85%, #fff 100%);
+  border-radius: 1px;
+  animation: meteorFly 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.meteor::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3.5px;
+  height: 3.5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Shake Animation for Auth Error */
+@keyframes shakeAnimation {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shakeAnimation 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* GPU-Accelerated Smooth Love Celebration Animations (60 FPS Butter Smooth) */
+@keyframes spinClockwise {
+  from { transform: rotate(0deg) translateZ(0); }
+  to { transform: rotate(360deg) translateZ(0); }
+}
+
+@keyframes spinCounter {
+  from { transform: rotate(0deg) translateZ(0); }
+  to { transform: rotate(-360deg) translateZ(0); }
+}
+
+@keyframes loveBeat {
+  0%, 100% { transform: scale(1) translateZ(0); }
+  25% { transform: scale(1.08) translateZ(0); }
+  40% { transform: scale(1.02) translateZ(0); }
+  60% { transform: scale(1.12) translateZ(0); }
+}
+
+@keyframes rippleExpand {
+  0% { transform: scale(0.65) translateZ(0); opacity: 0.7; }
+  100% { transform: scale(1.9) translateZ(0); opacity: 0; }
+}
+
+.anim-spin-slow {
+  animation: spinClockwise 22s linear infinite;
+  will-change: transform;
+}
+
+.anim-spin-reverse {
+  animation: spinCounter 26s linear infinite;
+  will-change: transform;
+}
+
+.anim-love-beat {
+  animation: loveBeat 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  will-change: transform;
+}
+
+.anim-ripple-1 {
+  animation: rippleExpand 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  will-change: transform, opacity;
+}
+
+.anim-ripple-2 {
+  animation: rippleExpand 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.9s infinite;
+  will-change: transform, opacity;
+}
+
+/* =============================================
+   PERCHED COUPLE CATS ANIMATIONS (Orange & White)
+   ============================================= */
+
+@keyframes catHeartFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes catSparkleTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes catTailSwishOrange {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes catTailSwishWhite {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes catPurrBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+.cat-love-heart {
+  animation: catHeartFloat 2.2s ease-in-out infinite;
+  transform-origin: 69px 16px;
+  will-change: transform, opacity;
+}
+
+.cat-sparkle {
+  animation: catSparkleTwinkle 1.8s ease-in-out infinite 0.5s;
+  transform-origin: 82px 16px;
+}
+
+.cat-orange-tail {
+  animation: catTailSwishOrange 3s ease-in-out infinite;
+  transform-origin: 32px 64px;
+  will-change: transform;
+}
+
+.cat-white-tail {
+  animation: catTailSwishWhite 3.4s ease-in-out infinite 0.4s;
+  transform-origin: 104px 64px;
+  will-change: transform;
+}
+
+.cat-orange-group {
+  animation: catPurrBob 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cat-white-group {
+  animation: catPurrBob 2.8s ease-in-out infinite 0.35s;
+  will-change: transform;
+}
+
+.anim-ripple-3 {
+  animation: rippleExpand 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.8s infinite;
+  will-change: transform, opacity;
+}
+
+/* =============================================
+   DAYTIME SKY ANIMATED BUTTERFLIES
+   ============================================= */
+
+@keyframes butterflyFlapLeft {
+  0%, 100% {
+    transform: rotateY(0deg) skewY(0deg);
+  }
+  50% {
+    transform: rotateY(65deg) skewY(-8deg);
+  }
+}
+
+@keyframes butterflyFlapRight {
+  0%, 100% {
+    transform: rotateY(0deg) skewY(0deg);
+  }
+  50% {
+    transform: rotateY(-65deg) skewY(8deg);
+  }
+}
+
+@keyframes butterflyFlyAcross1 {
+  0% {
+    transform: translate3d(-10vw, 32vh, 0) rotate(12deg);
+  }
+  25% {
+    transform: translate3d(25vw, 18vh, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(55vw, 36vh, 0) rotate(18deg);
+  }
+  75% {
+    transform: translate3d(85vw, 16vh, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(115vw, 28vh, 0) rotate(10deg);
+  }
+}
+
+@keyframes butterflyFlyAcross2 {
+  0% {
+    transform: translate3d(115vw, 22vh, 0) scaleX(-1) rotate(14deg);
+  }
+  30% {
+    transform: translate3d(75vw, 42vh, 0) scaleX(-1) rotate(-6deg);
+  }
+  65% {
+    transform: translate3d(35vw, 18vh, 0) scaleX(-1) rotate(16deg);
+  }
+  100% {
+    transform: translate3d(-10vw, 30vh, 0) scaleX(-1) rotate(-4deg);
+  }
+}
+
+@keyframes butterflyFlyAcross3 {
+  0% {
+    transform: translate3d(-10vw, 68vh, 0) rotate(20deg);
+  }
+  35% {
+    transform: translate3d(40vw, 52vh, 0) rotate(6deg);
+  }
+  70% {
+    transform: translate3d(75vw, 64vh, 0) rotate(18deg);
+  }
+  100% {
+    transform: translate3d(115vw, 48vh, 0) rotate(8deg);
+  }
+}
+
+@keyframes butterflyFlyAcross4 {
+  0% {
+    transform: translate3d(115vw, 55vh, 0) scaleX(-1) rotate(10deg);
+  }
+  40% {
+    transform: translate3d(60vw, 35vh, 0) scaleX(-1) rotate(-10deg);
+  }
+  75% {
+    transform: translate3d(20vw, 50vh, 0) scaleX(-1) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-10vw, 40vh, 0) scaleX(-1) rotate(0deg);
+  }
+}
+
+.butterfly-wing-left {
+  animation: butterflyFlapLeft 0.32s ease-in-out infinite alternate;
+  transform-origin: 25px 20px;
+  will-change: transform;
+}
+
+.butterfly-wing-right {
+  animation: butterflyFlapRight 0.32s ease-in-out infinite alternate;
+  transform-origin: 25px 20px;
+  will-change: transform;
+}
+
+.butterfly-fly-1 {
+  animation: butterflyFlyAcross1 18s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.butterfly-fly-2 {
+  animation: butterflyFlyAcross2 22s cubic-bezier(0.4, 0, 0.2, 1) infinite 3s;
+  will-change: transform;
+}
+
+.butterfly-fly-3 {
+  animation: butterflyFlyAcross3 20s cubic-bezier(0.4, 0, 0.2, 1) infinite 7s;
+  will-change: transform;
+}
+
+.butterfly-fly-4 {
+  animation: butterflyFlyAcross4 24s cubic-bezier(0.4, 0, 0.2, 1) infinite 11s;
+  will-change: transform;
+}
+
+/* =============================================
+   SUNSET DUSK ANIMATED BIRDS FLOCK
+   ============================================= */
+
+@keyframes birdWingFlapMotion {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.7);
+  }
+}
+
+@keyframes birdFlightFlock1 {
+  0% {
+    transform: translate3d(-15vw, 24vh, 0);
+  }
+  100% {
+    transform: translate3d(115vw, 16vh, 0);
+  }
+}
+
+@keyframes birdFlightFlock2 {
+  0% {
+    transform: translate3d(-15vw, 28vh, 0);
+  }
+  100% {
+    transform: translate3d(115vw, 20vh, 0);
+  }
+}
+
+@keyframes birdFlightFlock3 {
+  0% {
+    transform: translate3d(-15vw, 22vh, 0);
+  }
+  100% {
+    transform: translate3d(115vw, 14vh, 0);
+  }
+}
+
+@keyframes birdFlightFlock4 {
+  0% {
+    transform: translate3d(-15vw, 33vh, 0);
+  }
+  100% {
+    transform: translate3d(115vw, 25vh, 0);
+  }
+}
+
+@keyframes birdFlightFlock5 {
+  0% {
+    transform: translate3d(-15vw, 36vh, 0);
+  }
+  100% {
+    transform: translate3d(115vw, 28vh, 0);
+  }
+}
+
+.bird-wings {
+  animation: birdWingFlapMotion 0.65s ease-in-out infinite alternate;
+  transform-origin: 20px 12px;
+  will-change: transform;
+}
+
+.bird-wings-fast {
+  animation: birdWingFlapMotion 0.52s ease-in-out infinite alternate;
+  transform-origin: 20px 12px;
+  will-change: transform;
+}
+
+.bird-flock-1 {
+  animation: birdFlightFlock1 26s linear infinite;
+  will-change: transform;
+}
+
+.bird-flock-2 {
+  animation: birdFlightFlock2 26s linear infinite 0.9s;
+  will-change: transform;
+}
+
+.bird-flock-3 {
+  animation: birdFlightFlock3 26s linear infinite 1.8s;
+  will-change: transform;
+}
+
+.bird-flock-4 {
+  animation: birdFlightFlock4 26s linear infinite 2.5s;
+  will-change: transform;
+}
+
+.bird-flock-5 {
+  animation: birdFlightFlock5 26s linear infinite 3.4s;
+  will-change: transform;
+}

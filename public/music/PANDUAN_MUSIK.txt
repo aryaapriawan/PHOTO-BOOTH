@@ -1,0 +1,9 @@
+=== CARA MENAMBAHKAN LAGU KENANGAN ANDA ===
+
+Jika Anda memiliki file lagu romantis favorit bersama (format .mp3):
+1. Masukkan file lagu tersebut ke folder ini (d:\MY ALBUM\public\music\)
+2. Beri nama file: background.mp3 (sehingga jalurnya menjadi: public/music/background.mp3)
+
+Pemutar musik di pojok kanan bawah akan otomatis memutar lagu tersebut saat tombol "Play Music" ditekan!
+(Jika belum ada file background.mp3, pemutar musik sudah dilengkapi synthesizer melodi romantis otomatis).
+

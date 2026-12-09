@@ -1,0 +1,16 @@
+=== CARA MEMASUKKAN FOTO ANDA KE DALAM SCRAPBOOK ===
+
+Anda cukup memasukkan file foto ke dalam folder ini (d:\MY ALBUM\public\photos\).
+
+Contoh penamaan file yang disarankan:
+1. photo-1.jpg (Untuk Momen 01: The First Meeting)
+2. photo-2.jpg (Untuk Momen 02: Getting Closer)
+3. photo-3.jpg (Untuk Momen 03: Our First Picture)
+4. photo-4.jpg (Untuk Momen 04: Little Happiness)
+5. photo-5.jpg (Untuk Momen 05: A Day to Remember)
+6. photo-6.jpg (Untuk Momen 06: Together Again)
+7. photo-7.jpg (Untuk Momen 07: Our Journey Today)
+
+Setelah Anda menaruh foto-foto di sini, beritahu saya nama file atau fotonya, dan saya akan otomatis menghubungkannya ke kartu Polaroid di dalam album!
+Atau Anda bisa langsung mengedit file `src/data/memories.ts` pada bagian `image: "/photos/photo-1.jpg"`.
+
